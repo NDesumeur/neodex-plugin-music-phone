@@ -1,9 +1,9 @@
 {
   "pluginId": "neodex.music",
   "repo": "NDesumeur/neodex-plugin-music-phone",
-  "version": "1.2.3",
-  "sha256": "65279a061dc6fa03e1967d2deac711ca4527cee3ae2514eff62c7c1009038dd0",
-  "approvedAt": "2026-11-24T15:56:21.602Z",
+  "version": "2.0.0",
+  "sha256": "10abe3602514a25ccaf0827a922bdca6854cfc7f824cbf43df15a081e7e1e6e9",
+  "approvedAt": "2026-12-24T18:59:35.183Z",
   "neobase": ">=4.1.0",
-  "signature": "00RoqjKEz4FvqC+rYG+IYCHNrMb4cpZ3Q5RPkSE9P8W6faH/kp7OtjgqmTVdRosfyRCymy+UQNGQbCJhHw4BAw=="
+  "signature": "DzFLwhaSJCc5rbbT01S0YtEUW4ec+jyLWTGHQ/nLmb/XDShiybMcxzYMR32mbXyJeKKV508LUF3OdSlknCk8BA=="
 }
