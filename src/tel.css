@@ -1,0 +1,82 @@
+/* ---------- téléphone : quatre boutons en bas, le morceau en cours juste au-dessus, le lecteur en plein écran. Même style, pensé pour le pouce ---------- */
+.mu.tel{--bas:60px;--bande:63px;font-size:15px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mu.tel ::-webkit-scrollbar{width:0;height:0}
+.tel .muTop,.tel .muTools,.tel .muNowSide,.tel .muFind,.tel .muRowDel,.tel .muRowDur,.tel .muPgHead .muPgBack[hidden]{display:none!important}
+.tel .muBody{padding-bottom:var(--bas)} .tel.joue .muBody{padding-bottom:calc(var(--bas) + var(--bande))}
+.tel .muSide{width:100%;display:block;overflow-y:auto;overscroll-behavior:contain;box-shadow:none;background-color:color-mix(in srgb,var(--mside) 72%,transparent);padding-bottom:12px}
+.mu.tel .muMain{overflow:hidden} .tel .muMain{padding:0;gap:0;display:none} .tel[data-pg=liste] .muSide{display:none} .tel[data-pg=liste] .muMain{display:flex}
+.tel .muLib,.tel .muPage{animation:none;margin:0;box-shadow:none;min-height:0!important;height:auto!important;flex:1!important} .tel :is(.muLib,.muPage)::before{display:none}
+/* l'accueil */
+.tel .muReco{display:grid!important;grid-template-columns:minmax(0,1fr);gap:15px;margin:15px 12px 9px;padding:15px;animation:none}
+.tel .muRec1{display:grid;grid-template-columns:60px minmax(0,1fr) repeat(3,45px);gap:12px 9px} .tel .muRecoText{grid-column:2/-1} .tel #muReco{-webkit-line-clamp:2}
+.tel .muRec1 .muBtn{height:45px;padding:0} .tel .muRec1 .muBtn:first-of-type{grid-column:1/3;background:var(--macc);color:var(--on);box-shadow:inset 0 3px 0 var(--mahi),inset 0 -3px 0 var(--malo),var(--fr),0 6px 0 rgba(0,0,0,.42)} .tel .muRec1 .muBtn:nth-of-type(3){grid-column:4/6}
+.tel #muRecoAll{padding:9px 0 3px;margin:-9px 0 0 auto}
+.tel .muMixes{display:flex!important;gap:15px;margin:0 -15px;padding:3px 15px 9px;overflow-x:auto;overscroll-behavior-x:contain} .tel .muMixes .muTape{display:block!important;flex:none;width:108px} .tel .muTape canvas{width:108px;height:67px}
+.tel .muHead{padding:15px 15px 9px} .tel .muHead button{width:45px;height:39px}
+.tel #muPlaylists{overflow:visible;padding:3px 9px} .tel .muPlBtn{height:63px} .tel .muPlBtn .more{display:grid;width:45px;height:51px} .tel .muPlBtn b{font-size:15px} .tel .muPlBtn em{font-size:13px}
+.tel :is(.muPlBtn,.muRow,.muTile,.muWRow,.muTape,.muAlb):active{background:color-mix(in srgb,var(--mcard2) 80%,transparent)}
+/* une liste */
+.tel .muLibHead{padding:9px 12px;gap:9px 12px;background:var(--mside);box-shadow:inset 0 -3px 0 var(--mline)} .tel .muLibHead .t{flex:1 1 0;order:0} .muRet{width:45px;height:45px;flex:none;display:grid;place-items:center;color:var(--macc)}
+.tel .muLibHead .muBtn{height:45px;padding:0 15px;order:1} .tel #muShufAll{width:48px;padding:0} .tel #muPlayAll span{display:none} .tel #muPlayAll{width:57px;padding:0} .tel :is(#muKeep,#muWkBtn){order:4;flex:1}
+.muLoupe{width:45px;height:45px;flex:none;display:grid;place-items:center;color:var(--msub);order:1} .cherche .muLoupe{color:var(--macc)}
+.tel .muFilters{display:none;order:3;flex:1 1 100%;flex-wrap:wrap;gap:9px} .tel.cherche .muFilters{display:flex} .tel .muField{flex:1 1 100%} .tel .muFilters .muSelect{flex:1;width:0} .tel :is(.muFilter,.muSelect,.muDlgIn,.muArtFilter){height:45px;font-size:16px} .tel .muSelect{font-size:14px} .tel .muField svg{top:14px}
+.tel .muList{margin:0;box-shadow:none;background:color-mix(in srgb,var(--mcard) 78%,transparent)}
+.tel .muRow{height:63px;gap:12px;padding:0 3px 0 12px} .tel .muRow .no{display:none} .tel .muRowFav{width:42px;height:51px} .muRowMore{width:42px;height:51px;flex:none;display:grid;place-items:center;color:var(--msub)} .tel .muRow+.muRow{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--mline) 40%,transparent)}
+.tel .muRow.sel:not(.playing){background:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--mline) 40%,transparent)} .tel .muRow.playing{background:color-mix(in srgb,var(--macc) 15%,transparent);box-shadow:inset 6px 0 0 var(--macc)}
+.tel.choix .muRow.sel{background:color-mix(in srgb,var(--macc) 24%,var(--mcard));box-shadow:inset 6px 0 0 var(--macc2)}
+.tel .muTile .act .muRowFav{width:39px;height:39px} .tel .muTile .act .muRowMore{width:39px;height:39px} .muChoix{display:none;align-items:center;gap:12px;padding:9px 12px;background:var(--macc);color:var(--on);font-weight:bold} .muChoix span{flex:1} .choix .muChoix{display:flex} .tel .muChoix .muBtn{height:45px}
+.muDrag .muRow.sel{opacity:.55}
+/* pages d'artiste et d'album */
+.tel .muPgHead{display:grid;grid-template-columns:45px 84px minmax(0,1fr);gap:12px;padding:12px;background:var(--mside)} .tel .muPgBack{width:45px;height:45px;background:none;box-shadow:none;color:var(--macc)} .tel .muPgHead .t b{white-space:normal;font-size:20px} .tel .muPgHead .muWBtns{grid-column:1/-1;justify-content:stretch;gap:12px} .tel .muPgHead .muWBtns .muBtn{flex:1 1 auto} .tel .muPgHead>.muWNote{grid-column:2/-1;align-self:center}
+.tel .muPgRows{grid-template-columns:minmax(0,1fr)} .tel .muPgBody{padding:3px 12px 18px;background:color-mix(in srgb,var(--mcard) 84%,transparent)} .tel .muAlbs{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+.tel .muBtn{min-height:45px} .tel .muWRow{gap:12px;padding:6px 3px 6px 6px} .tel .muWRow .muBtn{flex:none} .tel .muWRow .muBtn[title]{width:45px;padding:0} .tel .muWRow .muBtn[title]:not(.accent){background:none;box-shadow:none;width:39px} .tel .muWRow>div:not(.muArt)>b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2} .tel .muWRow .muTag{display:none}
+/* les boutons du bas */
+.muTabs{position:absolute;left:0;right:0;bottom:0;height:var(--bas);z-index:22;display:grid;grid-template-columns:repeat(4,1fr);background:var(--mside);box-shadow:inset 0 3px 0 var(--mline),0 -3px 0 var(--mk)}
+.muTabs button{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;color:var(--msub)} .muTabs .muIco{--i:var(--msub)} .muTabs button.on{color:var(--mtext);box-shadow:inset 0 6px 0 var(--macc)} .muTabs button.on .muIco{--i:var(--macc)} .muTabs button:active{background:var(--mcard)}
+/* le morceau en cours */
+.muBande{position:absolute;left:0;right:0;bottom:var(--bas);height:var(--bande);z-index:21;display:none;align-items:center;gap:12px;padding:0 9px 0 12px;box-sizing:border-box;background:var(--mcard);box-shadow:inset 0 3px 0 var(--mline),0 -3px 0 var(--mk);touch-action:none}
+.joue .muBande{display:flex} .muBande>div:not(.muArt){flex:1;min-width:0;display:flex;flex-direction:column;gap:3px} .muBande :is(b,span){font-size:14px;font-weight:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .muBande div>span{font-size:13px;color:var(--msub)} .muBande .muArt{box-shadow:var(--fr)}
+.muBande button{width:48px;height:48px;flex:none;display:grid;place-items:center;color:var(--mtext)} .muBande button:active{color:var(--macc)} .muBande>i{position:absolute;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--macc)}
+/* le lecteur en plein écran */
+.tel .muNow{position:absolute;inset:0;z-index:23;display:none;flex-direction:column;gap:0;padding:0 15px 15px;margin:0;animation:muMonte .18s steps(6);box-shadow:none;background:color-mix(in srgb,var(--mbg) 66%,transparent)!important;overflow:hidden} .tel .muNow::before{display:none}
+@keyframes muMonte{from{transform:translateY(60%)}}
+.tel.lect .muNow{display:flex} .tel.lect :is(.muBody,.muBande,.muTabs){visibility:hidden}
+.muHaut{flex:none;display:flex;align-items:center;gap:6px;height:54px;margin:0 -9px;touch-action:none} .muHaut span{flex:1;text-align:center;font-size:13px;color:var(--msub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .muHaut button{width:48px;height:48px;display:grid;place-items:center;color:var(--mtext)}
+.tel .muCoverWrap{flex:1 1 0;min-height:0;width:auto;height:auto;display:grid;place-items:center;margin:3px 0 18px;touch-action:none} .tel .muCoverWrap canvas{width:var(--cw,300px);height:var(--ch,222px)}
+.tel .muInfo{display:contents} .tel .muLcd{flex:none;margin:3px;padding:15px 15px 12px} .tel #muFrom,.tel .muKickRow{display:none} .tel .muTitle{margin:0;font-size:20px} .tel .muArtist{height:27px;line-height:27px;font-size:15px} .tel .muSpecBox{flex:none;height:clamp(48px,12vh,96px);margin:9px 0 3px} .tel .muSeekRow{gap:9px;font-size:13px} .tel .muProgress{height:36px;touch-action:none}
+.tel .muControls{flex:none;justify-content:space-between;gap:6px;padding:21px 0 9px} .tel .muControls::before,.tel .muControls::after{display:none} .tel .muControls .muKey{width:51px;height:51px} .tel .muControls :is(#muPrev,#muNext){width:66px;height:57px} .tel .muControls .muPlay{width:93px;height:63px}
+.muActes{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:9px} .tel .muActes button{all:unset;box-sizing:border-box;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--msub);background:none;box-shadow:none!important} .tel .muActes button:active{background:var(--mcard)} .tel .muActes button.on{color:var(--mtext)}
+.tel #muFav.on .muIco{--i:var(--mheart)}
+/* les feuilles du bas */
+.muVoile{position:absolute;inset:0;z-index:60;background:rgba(3,4,10,.62);display:flex;align-items:flex-end} .muFeuille{width:100%;max-height:82%;display:flex;flex-direction:column;background:var(--mcard);box-shadow:inset 0 3px 0 var(--macc),0 -3px 0 var(--mk);animation:muMonte .15s steps(5)}
+.muPoignee{flex:none;padding:12px 18px 9px;touch-action:none} .muPoignee::before{content:"";display:block;width:48px;height:6px;margin:0 auto 12px;background:var(--mborder)} .muPoignee b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .muPoignee span{display:block;margin-top:3px;font-size:13px;color:var(--msub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muChoixL{overflow-y:auto;overscroll-behavior:contain;padding:3px 9px 15px} .muChoixL button{display:flex;align-items:center;gap:15px;width:100%;min-height:51px;padding:6px 12px;font-size:15px} .muChoixL button:active{background:var(--mcard2)} .muChoixL button>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis} .muChoixL button>i{font-style:normal;color:var(--msub)} .muChoixL hr{height:3px;border:0;margin:6px 12px;background:var(--mline)} .muChoixL .muIco{--i:var(--macc)}
+.muGrille{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:9px 9px 6px} .tel .muGrille button{flex-direction:column;justify-content:center;gap:9px;height:81px;font-size:13px;padding:0;background:var(--mcard2);box-shadow:var(--key)} .muGrille button>span{flex:none}
+.muDit{position:absolute;left:50%;bottom:calc(var(--bas) + var(--bande) + 15px);z-index:70;max-width:calc(100% - 30px);transform:translateX(-50%);padding:9px 15px;box-sizing:border-box;font-size:13px;text-align:center;color:var(--mtext);background:var(--mcard2);box-shadow:inset 0 0 0 3px var(--mborder),var(--fr);pointer-events:none;visibility:hidden} .muDit.on{visibility:visible} .lect .muDit{bottom:auto;top:60px}
+/* les fenêtres deviennent des pages, les questions restent au milieu */
+.tel .muLayer{z-index:30} .tel .muWin{inset:0!important;width:auto!important;max-width:none;max-height:none!important;box-shadow:none;animation:muMonte .15s steps(5)} .tel .muWinBar{height:54px;margin:0;padding:0 9px;cursor:default} .tel .muWinBar::after{display:none} .tel .muWinBar button{order:-1;width:45px;height:45px;margin:0;color:var(--macc);background:none;box-shadow:none} .tel .muWinBar b{font-size:17px}
+.tel .muWinBody{flex:1;padding:3px 15px 24px;margin:0;overscroll-behavior:contain} .tel .muArtTools{margin:12px 3px;gap:12px} .tel .muWBtns{gap:12px}
+.tel .muShade{z-index:50;place-items:start center;padding-top:12vh} .tel .muDlgBtns{display:flex;gap:12px} .tel .muDlgBtns .muBtn{flex:1} .tel .muDlgBar{height:51px} .tel .muDlgBar button{width:45px;height:39px}
+.tel .muOpt{display:block} .tel .muOptNav{position:sticky;top:-3px;z-index:2;flex-direction:row;gap:12px;margin:0 -3px;padding:9px 6px 12px;background:var(--mcard)} .tel .muOptTab{flex:1;height:45px;justify-content:center} .tel .muThemes{grid-template-columns:repeat(auto-fill,minmax(141px,1fr))} .tel .muCheck{padding:6px 0;margin:6px 0;min-height:45px;align-items:center} .tel .muDecks>.muSmall{width:100%}
+.tel .muWH,.tel .muWEnd .muWNote{display:none} .tel .muWEnd:has(>.accent:only-of-type){display:none} .tel .muTo{flex-wrap:wrap} .tel .muTo .muSelect{flex:1 1 100%} .tel .muTo .muBtn{flex:1} .tel .muDrop textarea{height:96px;font-size:16px;resize:none}
+.tel .muStats{grid-template-columns:repeat(auto-fill,minmax(141px,1fr));gap:12px} .tel .muLcd,.tel .muControls,.muActes{width:100%;max-width:640px;box-sizing:border-box;margin-left:auto;margin-right:auto}
+/* le doigt vise plus large que le texte */
+.tel :is(#muRecoAll,.muArtist){position:relative} .tel :is(#muRecoAll,.muArtist)::after{content:'';position:absolute;inset:-9px -12px}
+/* petit écran en hauteur */
+@media (max-height:660px) and (max-width:760px){.tel .muSpecBox{height:39px} .tel .muControls{padding:15px 0 6px} .muActes{margin-top:0} .tel .muLcd{padding:9px 12px 6px} .tel .muCoverWrap{margin-bottom:9px}}
+/* couché ou tablette : les boutons passent à gauche, le lecteur sur deux colonnes */
+@media (min-width:761px),(max-height:520px){
+  .mu.tel{--bas:0px;--cote:69px} .muTabs{top:0;right:auto;width:var(--cote);height:auto;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,81px));align-content:center;box-shadow:inset -3px 0 0 var(--mline),3px 0 0 var(--mk)} .muTabs button.on{box-shadow:inset 6px 0 0 var(--macc)}
+  .tel .muBody{padding-left:var(--cote)} .muBande{left:var(--cote)}
+  }
+@media (min-width:761px) and (orientation:landscape),(max-height:520px){
+  .tel .muNow{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:54px minmax(0,1fr) auto auto auto minmax(0,1fr);column-gap:24px;padding:0 24px 15px} .tel.lect .muNow{display:grid} .muHaut{grid-column:1/-1} .tel .muCoverWrap{grid-column:1;grid-row:2/7;margin:0 0 12px} .tel .muLcd{grid-column:2;grid-row:3} .tel .muControls{grid-column:2;grid-row:4} .muActes{grid-column:2;grid-row:5}
+  }
+@media (min-width:761px),(max-height:520px){
+  .muFeuille{max-width:520px;margin:0 auto;max-height:92%} .tel .muShade{padding-top:15px} .tel .muWinBody{padding:3px max(15px,calc(50% - 390px)) 24px}
+}
+@media (max-height:520px){.muHaut{height:45px} .tel .muNow{grid-template-rows:45px minmax(0,1fr) auto auto auto minmax(0,1fr)} .tel .muSpecBox{height:33px} .tel .muLcd{padding:9px 12px 3px} .tel .muControls{padding:12px 0 6px} .muActes{margin:0} .tel .muActes button{height:45px;gap:3px} .muTabs button{font-size:11px}}
+/* téléphone couché, une fois les barres d'Android retirées : les quatre actions gardent leur icône, sans le nom */
+@media (max-height:335px){.tel .muActes button{height:36px}.tel .muActes button span{position:absolute;opacity:0}.tel .muNow{padding-bottom:3px}.tel .muControls{padding:9px 0 3px}.tel .muHaut{height:36px}.tel .muNow{grid-template-rows:36px minmax(0,1fr) auto auto auto minmax(0,1fr)}}
+/* tablette : l'accueil reste à côté de la liste */
+@media (min-width:761px) and (min-height:521px){.tel .muSide{width:345px;display:block!important;box-shadow:3px 0 0 var(--mk)} .tel .muMain{display:flex} .tel .muLibHead .muRet{display:none}}
